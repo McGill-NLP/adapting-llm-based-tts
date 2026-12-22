@@ -1,0 +1,63 @@
+[project]
+name = "Adapting TTS"
+version = "1.0.0"
+description = "Adapting LLM-Based TTS Models for Low-Resource Languages"
+readme = "README.md"
+authors = [
+    { name = "Mona", email = "monaliu832@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=0.20.3",
+    "datasets>=5.0.1",
+    "ffmpeg-python>=0.2.0",
+    "huggingface-hub>=1.33.0",
+    "numpy>=1.21.6",
+    "pandas>=1.1.5",
+    "pyyaml>=6.0.3",
+    "soundfile>=0.13.1",
+    "tensorboard>=2.21.0",
+    "tensorflow>=2.21.0",
+    "torch>=1.13.1",
+    "torchaudio>=0.13.1",
+    "torchcodec>=0.17.0",
+    "tqdm>=4.68.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["adapting_tts*"]
+
+[project.scripts]
+# Data downloading & preprocessing
+download-data = "adapting_tts.download_data:main"
+download-aligned-data = "adapting_tts.download_aligned_data:main"
+process-accent-data = "adapting_tts.process_accent_data:main"
+separate-train-val = "adapting_tts.separate_train_val:main"
+
+# CosyVoice
+cosyvoice-prepare-data = "adapting_tts.cosyvoice_prepare_data:main"
+cosyvoice-infer = "adapting_tts.cosyvoice_infer:main"
+
+# OmniVoice
+omnivoice-prepare-data = "adapting_tts.omnivoice_prepare_data:main"
+omnivoice-setup-finetune = "adapting_tts.omnivoice_setup_finetune:main"
+omnivoice-infer = "adapting_tts.omnivoice_infer:main"
+
+# PocketTTS
+pockettts-prepare-data = "adapting_tts.pocketTTS_prepare_data:main"
+pockettts-setup-finetune = "adapting_tts.pocketTTS_setup_finetune:main"
+
+# VoxCPM
+voxcpm-prepare-data = "adapting_tts.voxcpm_prepare_data:main"
+voxcpm-setup-finetune = "adapting_tts.voxcpm_setup_finetune:main"
+voxcpm-infer = "adapting_tts.voxcpm_infer:main"
+
+# Evaluation & analysis
+evaluate = "adapting_tts.evaluate:main"
+analyze = "adapting_tts.analyze:main"
+sample-outputs = "adapting_tts.sample_outputs:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"
